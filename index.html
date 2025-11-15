@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holesail Password Manager</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="bar">
+      <pear-ctrl></pear-ctrl>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading hidden">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Join/Create Container -->
+    <div class="join--container">
+      <h3>🔐 Holesail Password Manager</h3>
+
+      <div class="form">
+        <button class="create--btn">Create New Room</button>
+
+        <div class="divider"></div>
+
+        <div>
+          <input type="text" id="join--id" placeholder="Enter room ID..." />
+          <button class="join--btn">Join Room</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main hidden">
+      <aside class="content">
+        <div class="header">
+          <h2>All</h2>
+          <button id="add-password-btn" class="add-btn">
+            <img src="./assets/plus.png" class="btn--icon" alt="Add Password" />
+          </button>
+        </div>
+        <ul id="password-list" class="password-list"></ul>
+      </aside>
+      <div class="password--content"></div>
+    </main>
+
+    <!-- Password Modal -->
+    <div id="password-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1>Add New Password</h1>
+          <button id="close-modal" class="button">
+            <img src="./assets/plus.png" alt="Close Modal" />
+          </button>
+        </div>
+
+        <form id="password-form" class="form">
+          <div class="form-fields">
+            <div
+              class="form-group"
+              style="padding-block: 12px; padding-left: 4px"
+            >
+              <input
+                type="file"
+                id="upload-logo"
+                accept="image/*"
+                style="display: none"
+              />
+              <img
+                id="logo-preview"
+                src="./assets/key.png"
+                alt="logo"
+                style="cursor: pointer; width: 32px; height: 32px"
+              />
+              <input
+                type="text"
+                id="website-url"
+                placeholder="Website or Label"
+                required
+              />
+            </div>
+            <div class="divider"></div>
+            <div class="form-group">
+              <label for="username">User Name</label>
+              <input type="text" id="username" placeholder="user" required />
+            </div>
+            <div class="divider"></div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="password"
+                required
+              />
+            </div>
+          </div>
+          <div class="notes">
+            <h1 style="margin-bottom: 12px">Add Notes</h1>
+            <textarea id="notes" placeholder="Add Notes" rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancel-btn">Cancel</button>
+            <button type="submit" class="">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
